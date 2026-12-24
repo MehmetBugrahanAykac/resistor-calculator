@@ -1,115 +1,167 @@
 import tkinter as tk
 from tkinter import ttk
-from tkinter import N, S, E, W
-from tkinter.ttk import Combobox, Label
+from tkinter import W
+
 
 
 
 root = tk.Tk()
 root.title("Resistor Calculator")
-root.geometry("832x450")
-root.resizable(width=False, height=False)
+root.geometry("1075x320")
+# root.resizable(width=False, height=False)
 
+# 3 Band Formula = (10a + b) x d ±20%
+# 4 Band Formula = (10a + b) x d ±e%
+# 5 Band Formula = (100a + 10b + c) x d ±e%
+# 6 Band Formula = (100a + 10b + c) x d ±e%  f ppm/K
+        
 
-def calculateAnswer():
+def calculation():
 
-    answerLabel.config(foreground="yellow")
     bandNumberSelected = bandNumberSelection.get()
-    a = firstBandColorCombobox.get()
-    b = secondBandColorCombobox.get()
-    c = thirdBandColorCombobox.get()
-    d = multiplierColorCombobox.get()
-    e = toleranceColorCombobox.get()
-    f = tCRColorCombobox.get()
 
-    if bandNumberSelected == "3 Band":
+    a = first_Band_Color_Selected_Value.get()
+    b = second_Band_Color_Selected_Value.get()
+    c = third_Band_Color_Selected_Value.get()
+    d = multiplier_Band_Color_Value.get()
+    e = tolerance_Band_Color_Value.get()
+    f = temperature_Coefficient_Band_Color_Value.get()
 
-        # Formula = (10a + b) x c ±20%
-        answer = ((bandColorsDictionary[a]*10 + bandColorsDictionary[b]) * multiplierColorsDictionary[d])
-        answerLabel.config(text=f'{str(answer)}Ω ±20%')
+    if bandNumberSelected == numberOfBandsList[0]:  # 3 Band Formula = (10a + b) x d ±20%
+        if "None" in (a, b, d):
+            answer_Label.config(text="Incomplete Resistor")
+        else:
+            resistance = ((10*int(a) + int(b)) * float(d))
+            tolerance = 20
+            min_resistance = (resistance * (1-tolerance/100))
+            max_resistance = (resistance * (1+tolerance/100))
 
-    elif bandNumberSelected == "4 Band":
+            answer_Label.config(text=f"{resistance}Ω  ±20%")
+            range_Label.config(text=f"{min_resistance}Ω - {max_resistance}Ω")
 
-        # Formula = (10a + b) x c ±d%
-        answer = ((bandColorsDictionary[a]*10 + bandColorsDictionary[b]) * multiplierColorsDictionary[d])
-        answerLabel.config(text=f'{str(answer)}Ω ±{toleranceColorsDictionary[e]*100}%')
+    if bandNumberSelected == numberOfBandsList[1]:  # 4 Band Formula = (10a + b) x d ±e%
+        if "None" in (a, b, d, e):
+            answer_Label.config(text="Incomplete Resistor")
+        else:
+            resistance = ((10*int(a) + int(b)) * float(d))
+            tolerance = float(e)
+            min_resistance = (resistance * (1-tolerance/100))
+            max_resistance = (resistance * (1+tolerance/100))
 
-    elif bandNumberSelected == "5 Band":
+            answer_Label.config(text=f"{resistance}Ω  ±{float(e)*100}%")
+            range_Label.config(text=f"{min_resistance}Ω - {max_resistance}Ω")
 
-        # Formula = (100a + 10b + c) x d ±e%
-        answer = (bandColorsDictionary[a]*100 + bandColorsDictionary[b]*10 + bandColorsDictionary[c]) * multiplierColorsDictionary[d]
-        answerLabel.config(text=f'{str(answer)}Ω ±{toleranceColorsDictionary[e]*100}%')
+    if bandNumberSelected == numberOfBandsList[2]:  # 5 Band Formula = (100a + 10b + c) x d ±e%
+        if "None" in (a, b, c, d, e):
+            answer_Label.config(text="Incomplete Resistor")
+        else:
+            resistance = ((100*int(a) + 10*int(b) + int(c)) * float(d))
+            tolerance = float(e)
+            min_resistance = (resistance * (1-tolerance/100))
+            max_resistance = (resistance * (1+tolerance/100))
 
-    elif bandNumberSelected == "6 Band":
-        
-        # Formula = (100a + 10b + c) x d ±e% f ppm/C
-        answer = (bandColorsDictionary[a]*100 + bandColorsDictionary[b]*10 + bandColorsDictionary[c]) * multiplierColorsDictionary[d]
-        answerLabel.config(text=f'{str(answer)}Ω ±{toleranceColorsDictionary[e]*100}%  {tCRColorsDictionary[f]}ppm/K')
+            answer_Label.config(text=f"{resistance}Ω  ±{float(e)*100}%")
+            range_Label.config(text=f"{min_resistance}Ω - {max_resistance}Ω")
 
-    else: 
-        answer = "Incorrect entry."
-        answerLabel.config(text=f'{answer}')
-        answerLabel.config(foreground="red")
-        
+    if bandNumberSelected == numberOfBandsList[3]:  # 6 Band Formula = (100a + 10b + c) x d ±e%  f ppm/K
+        if "None" in (a, b, c, d, e, f):
+            answer_Label.config(text="Incomplete Resistor")
+        else:
+            resistance = ((100*int(a) + 10*int(b) + int(c)) * float(d))
+            tolerance = float(e)
+            min_resistance = (resistance * (1-tolerance/100))
+            max_resistance = (resistance * (1+tolerance/100))
+
+            answer_Label.config(text=f"{resistance}Ω  ±{float(e)*100}% {int(f)}ppm/K")
+            range_Label.config(text=f"{min_resistance}Ω - {max_resistance}Ω")
+    
+
+
+
+
 def updateLayout(event):
+
     bandNumberSelected = bandNumberSelection.get()
-    calculateButton.config(state="active")
-    if bandNumberSelected == "3 Band":
-        firstBandColorLabel.grid(row=1, column=0, padx=12, pady=20, sticky=W)
-        firstBandColorCombobox.grid(row=1, column=1, padx=12, pady=20, sticky=E)
-        secondBandColorLabel.grid(row=2, column=0, padx=12,  pady=20, sticky=W)
-        secondBandColorCombobox.grid(row=2, column=1, padx=12, pady=20, sticky=E)
-        thirdBandColorLabel.grid_forget()
-        thirdBandColorCombobox.grid_forget()
-        multiplierColorLabel.grid(row=4, column=0, padx=12,  pady=20, sticky=W)
-        multiplierColorCombobox.grid(row=4, column=1, padx=12, pady=20, sticky=E)
-        toleranceColorLabel.grid_forget()
-        toleranceColorCombobox.grid_forget()
-        tCRColorLabel.grid_forget()
-        tCRColorCombobox.grid_forget()
-    elif bandNumberSelected == "4 Band":
-        firstBandColorLabel.grid(row=1, column=0, padx=12, pady=20, sticky=W)
-        firstBandColorCombobox.grid(row=1, column=1, padx=12, pady=20, sticky=E)
-        secondBandColorLabel.grid(row=2, column=0, padx=12,  pady=20, sticky=W)
-        secondBandColorCombobox.grid(row=2, column=1, padx=12, pady=20, sticky=E)
-        thirdBandColorLabel.grid_forget()
-        thirdBandColorCombobox.grid_forget()
-        multiplierColorLabel.grid(row=4, column=0, padx=12,  pady=20, sticky=W)
-        multiplierColorCombobox.grid(row=4, column=1, padx=12, pady=20, sticky=E)
-        toleranceColorLabel.grid(row=5, column=0, padx=12,  pady=20, sticky=W)
-        toleranceColorCombobox.grid(row=5, column=1, padx=12, pady=20, sticky=E)
-        tCRColorLabel.grid_forget()
-        tCRColorCombobox.grid_forget()
-    elif bandNumberSelected == "5 Band":
-        firstBandColorLabel.grid(row=1, column=0, padx=12, pady=20, sticky=W)
-        firstBandColorCombobox.grid(row=1, column=1, padx=12, pady=20, sticky=E)
-        secondBandColorLabel.grid(row=2, column=0, padx=12,  pady=20, sticky=W)
-        secondBandColorCombobox.grid(row=2, column=1, padx=12, pady=20, sticky=E)
-        thirdBandColorLabel.grid(row=3, column=0, padx=12,  pady=20, sticky=W)
-        thirdBandColorCombobox.grid(row=3, column=1, padx=12, pady=20, sticky=E)
-        multiplierColorLabel.grid(row=4, column=0, padx=12,  pady=20, sticky=W)
-        multiplierColorCombobox.grid(row=4, column=1, padx=12, pady=20, sticky=E)
-        toleranceColorLabel.grid(row=5, column=0, padx=12,  pady=20, sticky=W)
-        toleranceColorCombobox.grid(row=5, column=1, padx=12, pady=20, sticky=E)
-        tCRColorLabel.grid_forget()
-        tCRColorCombobox.grid_forget()
-    else:
-        firstBandColorLabel.grid(row=1, column=0, padx=12, pady=20, sticky=W)
-        firstBandColorCombobox.grid(row=1, column=1, padx=12, pady=20, sticky=E)
-        secondBandColorLabel.grid(row=2, column=0, padx=12,  pady=20, sticky=W)
-        secondBandColorCombobox.grid(row=2, column=1, padx=12, pady=20, sticky=E)
-        thirdBandColorLabel.grid(row=3, column=0, padx=12,  pady=20, sticky=W)
-        thirdBandColorCombobox.grid(row=3, column=1, padx=12, pady=20, sticky=E)
-        multiplierColorLabel.grid(row=4, column=0, padx=12,  pady=20, sticky=W)
-        multiplierColorCombobox.grid(row=4, column=1, padx=12, pady=20, sticky=E)
-        toleranceColorLabel.grid(row=5, column=0, padx=12,  pady=20, sticky=W)
-        toleranceColorCombobox.grid(row=5, column=1, padx=12, pady=20, sticky=E)
-        tCRColorLabel.grid(row=6, column=0, padx=12,  pady=20, sticky=W)
-        tCRColorCombobox.grid(row=6, column=1, padx=12, pady=20, sticky=E)
+
+    # Reset all selections after band number change.
+    first_Band_Color_Selected_Value.set("None")
+    second_Band_Color_Selected_Value.set("None")
+    third_Band_Color_Selected_Value.set("None")
+    multiplier_Band_Color_Value.set("None")
+    tolerance_Band_Color_Value.set("None")
+    temperature_Coefficient_Band_Color_Value.set("None")
+
+    answer_Label.config(text="Incomplete Resistor")
+    range_Label.config(text="Incomplete Resistor")
+
+    
+
+    if bandNumberSelected == numberOfBandsList[0]: # 3 Band
+        third_Band_Color_Label.grid_remove()
+        for radiobuttons in third_Band_Color_Selected_Group:
+            radiobuttons.grid_remove()
+        third_Band_Color_Selected_Value.set("None")
+
+        tolerance_Band_Color_Label.grid_remove()
+        for radiobuttons in tolerance_Band_Color_Group:
+            radiobuttons.grid_remove()
+        tolerance_Band_Color_Value.set("None")
+
+        temperature_Coefficient_Band_Color_Label.grid_remove()
+        for radiobuttons in temperature_Coefficient_Band_Color_Group:
+            radiobuttons.grid_remove()
+        temperature_Coefficient_Band_Color_Value.set("None")
+
+    elif bandNumberSelected == numberOfBandsList[1]: # 4 Band
+        third_Band_Color_Label.grid_remove()
+        for radiobuttons in third_Band_Color_Selected_Group:
+            radiobuttons.grid_remove()
+        third_Band_Color_Selected_Value.set("None")
+
+        tolerance_Band_Color_Label.grid()
+        for radiobuttons in tolerance_Band_Color_Group:
+            radiobuttons.grid()
+        
+        temperature_Coefficient_Band_Color_Label.grid_remove()
+        for radiobuttons in temperature_Coefficient_Band_Color_Group:
+            radiobuttons.grid_remove()
+        temperature_Coefficient_Band_Color_Value.set("None")
+
+    elif bandNumberSelected == numberOfBandsList[2]: # 5 Band
+        third_Band_Color_Label.grid()
+        for radiobuttons in third_Band_Color_Selected_Group:
+            radiobuttons.grid()
+
+        tolerance_Band_Color_Label.grid()
+        for radiobuttons in tolerance_Band_Color_Group:
+            radiobuttons.grid()
+
+        temperature_Coefficient_Band_Color_Label.grid_remove()
+        for radiobuttons in temperature_Coefficient_Band_Color_Group:
+            radiobuttons.grid_remove()
+        temperature_Coefficient_Band_Color_Value.set("None")
+
+    else: # 6 Band
+        third_Band_Color_Label.grid()
+        for radiobuttons in third_Band_Color_Selected_Group:
+            radiobuttons.grid()
+        
+        tolerance_Band_Color_Label.grid()
+        for radiobuttons in tolerance_Band_Color_Group:
+            radiobuttons.grid()
+
+        temperature_Coefficient_Band_Color_Label.grid() # 6 Band
+        for radiobuttons in temperature_Coefficient_Band_Color_Group:
+            radiobuttons.grid()
 
 
-numberOfBandsList = ["3 Band", "4 Band", "5 Band", "6 Band"]
-
+# Constant Values
+numberOfBandsList = [
+    " 3 Band", 
+    " 4 Band", 
+    " 5 Band", 
+    " 6 Band"
+    ]
 bandColorsDictionary = {
     "black" : 0,
     "brown" : 1,
@@ -122,22 +174,20 @@ bandColorsDictionary = {
     "grey" : 8,
     "white" :9,
 }
-
 multiplierColorsDictionary = {
-    "black" : 10**0,
-    "brown" : 10**1,
-    "red" : 10**2,
-    "orange" : 10**3,
-    "yellow" : 10**4,
-    "green" : 10**5,
-    "blue" : 10**6,
-    "violet" : 10**7,
-    "grey" : 10**8,
-    "white" : 10**9,
-    "gold" : 10**-1,
-    "silver" : 10**-2
+    "black" : 1,
+    "brown" : 10,
+    "red" : 100,
+    "orange" : 1000,
+    "yellow" : 10000,
+    "green" : 100000,
+    "blue" : 1000000,
+    "violet" : 10000000,
+    "grey" : 100000000,
+    "white" : 1000000000,
+    "gold" : 0.1,
+    "silver" : 0.01
 }
-
 toleranceColorsDictionary = {
     "brown" : 0.0100,
     "red" : 0.0200,
@@ -150,8 +200,7 @@ toleranceColorsDictionary = {
     "gold" : 0.0500,
     "silver" : 0.1000
 }
-
-tCRColorsDictionary = {
+temperatureCoefficientColorDictionary = {
     "black" : 250,
     "brown" : 100,
     "red" : 50,
@@ -164,40 +213,192 @@ tCRColorsDictionary = {
 }
 
 
-Label(root, text="Number of Bands:").grid(row=0, column=0, padx=(12, 12), pady=10, sticky=W)
+# Selections | (value="None") -> to set value to None 
+first_Band_Color_Selected_Value = tk.StringVar(value="None")
+second_Band_Color_Selected_Value = tk.StringVar(value="None")
+third_Band_Color_Selected_Value = tk.StringVar(value="None")
+multiplier_Band_Color_Value = tk.StringVar(value="None")
+tolerance_Band_Color_Value = tk.StringVar(value="None")
+temperature_Coefficient_Band_Color_Value = tk.StringVar(value="None")
 
-bandNumberSelection = Combobox(root, values=numberOfBandsList, state="readonly", width=15)
+# Radiobutton groups
+first_Band_Color_Selected_Group = []
+second_Band_Color_Selected_Group = []
+third_Band_Color_Selected_Group = []
+multiplier_Band_Color_Group = []
+tolerance_Band_Color_Group = []
+temperature_Coefficient_Band_Color_Group = []
+
+# Layout
+number_Of_Bands_Label = tk.Label(root, text="Number of Bands:", width=25)
+number_Of_Bands_Label.grid(row=0, column=0)
+
+bandNumberSelection = ttk.Combobox(root, values=numberOfBandsList, state="readonly", width=9)
+bandNumberSelection.current(3) # 0: 3 Band, 1: 4 Band, 2: 5 Band, 3: 6 Band
 bandNumberSelection.bind("<<ComboboxSelected>>", updateLayout)
-bandNumberSelection.grid(row=0, column=1, padx=0, pady=10)
+bandNumberSelection.grid(row=0, column=1, pady=20, sticky=W)
 
-firstBandColorLabel = Label(root, text="1st Band Color:")
-firstBandColorCombobox = Combobox(root, values=list(bandColorsDictionary.keys()), state="readonly", width=10)
-firstBandColorCombobox.current(0)
+answer_Name_Label = tk.Label(root, text="Answer: ", anchor="center")
+answer_Name_Label.grid(row=0, column=4)
 
-secondBandColorLabel = Label(root, text="2nd Band Color:")
-secondBandColorCombobox = Combobox(root, values=list(bandColorsDictionary.keys()), state="readonly", width=10)
-secondBandColorCombobox.current(0)
+answer_Label = tk.Label(root, text="Incomplete Resistor", font=("", 12, "bold"), background="grey")
+answer_Label.grid(row=0, column=5, columnspan=3, sticky=W)
 
-thirdBandColorLabel = Label(root, text="3rd Band Color:")
-thirdBandColorCombobox = Combobox(root, values=list(bandColorsDictionary.keys()), state="readonly", width=10)
-thirdBandColorCombobox.current(0)
+# 8.Column range
+range_Name_Label = tk.Label(root, text="Range: ", anchor="center")
+range_Name_Label.grid(row=0, column=8)
 
-multiplierColorLabel = Label(root, text="Multiplier Color:")
-multiplierColorCombobox = Combobox(root, values=list(multiplierColorsDictionary.keys()), state="readonly", width=10)
-multiplierColorCombobox.current(0)
+range_Label = tk.Label(root, text="Incomplete Resistor", font=("", 12, "bold"), background="grey")
+range_Label.grid(row=0, column=9, columnspan=3, sticky=W)
 
-toleranceColorLabel = Label(root, text="Tolerance Color:")
-toleranceColorCombobox = Combobox(root, values=list(toleranceColorsDictionary.keys()), state="readonly", width=10)
-toleranceColorCombobox.current(0)
 
-tCRColorLabel = Label(root, text="TCR Color:")
-tCRColorCombobox = Combobox(root, values=list(tCRColorsDictionary.keys()), state="readonly", width=10)
-tCRColorCombobox.current(0)
+first_Band_Color_Label = tk.Label(text="1st Band Color:", width=25, anchor=W, background="#36CC95")
+first_Band_Color_Label.grid(row=1, column=0, padx=5, pady=10)
+for column_index, (dict_key, dict_value) in enumerate(bandColorsDictionary.items()):
+    band_Color_Radiobuttons = tk.Radiobutton(
+        root,
+        text=dict_key,
+        variable=first_Band_Color_Selected_Value,
+        value=dict_value,
+        width=7,
+        background=dict_key,
+        selectcolor="#A7F3D0",
+        activebackground=dict_key,
+        indicatoron=False,
+        relief="raised",
+        borderwidth=4,
+        command=calculation
+    )
+    if dict_key in ("black", "brown", "blue"):
+        band_Color_Radiobuttons.config(foreground="white")
+    else:
+        band_Color_Radiobuttons.config(foreground="black")
+    band_Color_Radiobuttons.grid(row=1, column=column_index+1, sticky=W, padx=5)
+    first_Band_Color_Selected_Group.append(band_Color_Radiobuttons)
 
-calculateButton = tk.Button(root, text="Calculate", command=calculateAnswer, state="disabled", relief="raised")
-calculateButton.grid(row=0, column=3, padx=100)
+second_Band_Color_Label = tk.Label(text="2nd Band Color:", width=25, anchor=W, background="#36CC95")
+second_Band_Color_Label.grid(row=2, column=0, padx=5, pady=10)
+for column_index, (dict_key, dict_value) in enumerate(bandColorsDictionary.items()):
+    band_Color_Radiobuttons = tk.Radiobutton(
+        root,
+        text=dict_key,
+        variable=second_Band_Color_Selected_Value,
+        value=dict_value,
+        width=7,
+        background=dict_key,
+        selectcolor="#A7F3D0",
+        activebackground=dict_key,
+        indicatoron=False,
+        relief="raised",
+        borderwidth=4,
+        command=calculation
+    )
+    if dict_key in ("black", "brown", "blue"):
+            band_Color_Radiobuttons.config(foreground="white")
+    else:
+        band_Color_Radiobuttons.config(foreground="black")
+    band_Color_Radiobuttons.grid(row=2, column=column_index+1, sticky=W, padx=5)
+    second_Band_Color_Selected_Group.append(band_Color_Radiobuttons)
 
-answerLabel = Label(root, text="                        ", font=("Arial", 20), background="grey")
-answerLabel.grid(row=1, column=3, padx=12, pady=20)
+third_Band_Color_Label = tk.Label(text="3rd Band Color:", width=25, anchor=W, background="#36CC95")
+third_Band_Color_Label.grid(row=3, column=0, padx=5, pady=10)
+for column_index, (dict_key, dict_value) in enumerate(bandColorsDictionary.items()):
+    band_Color_Radiobuttons = tk.Radiobutton(
+        root,
+        text=dict_key,
+        variable=third_Band_Color_Selected_Value,
+        value=dict_value,
+        width=7,
+        background=dict_key,
+        selectcolor="#A7F3D0",
+        activebackground=dict_key,
+        indicatoron=False,
+        relief="raised",
+        borderwidth=4,
+        command=calculation
+    )
+    if dict_key in ("black", "brown", "blue"):
+            band_Color_Radiobuttons.config(foreground="white")
+    else:
+        band_Color_Radiobuttons.config(foreground="black")
+    band_Color_Radiobuttons.grid(row=3, column=column_index+1, sticky=W, padx=5)
+    third_Band_Color_Selected_Group.append(band_Color_Radiobuttons)
+
+multiplier_Band_Color_Label = tk.Label(text="Multiplier Color:", width=25, anchor=W, background="#36CC95")
+multiplier_Band_Color_Label.grid(row=4, column=0, padx=5, pady=10)
+for column_index, (dict_key, dict_value) in enumerate(multiplierColorsDictionary.items()):
+    band_Color_Radiobuttons = tk.Radiobutton(
+        root,
+        text=dict_key,
+        variable=multiplier_Band_Color_Value,
+        value=dict_value,
+        width=7,
+        background=dict_key,
+        selectcolor="#A7F3D0",
+        activebackground=dict_key,
+        indicatoron=False,
+        relief="raised",
+        borderwidth=4,
+        command=calculation
+        )
+    if dict_key in ("black", "brown", "blue"):
+            band_Color_Radiobuttons.config(foreground="white")
+    else:
+        band_Color_Radiobuttons.config(foreground="black")
+    band_Color_Radiobuttons.grid(row=4, column=column_index+1, sticky=W, padx=5)
+    multiplier_Band_Color_Group.append(band_Color_Radiobuttons)
+
+tolerance_Band_Color_Label = tk.Label(text="Tolerance Color:", width=25, anchor=W, background="#36CC95")
+tolerance_Band_Color_Label.grid(row=5, column=0, padx=5, pady=10)
+shift = 2
+for column_index, (dict_key, dict_value) in enumerate(toleranceColorsDictionary.items()):
+    band_Color_Radiobuttons = tk.Radiobutton(
+        root,
+        text=dict_key,
+        variable=tolerance_Band_Color_Value,
+        value=dict_value,
+        width=7,
+        background=dict_key,
+        selectcolor="#A7F3D0",
+        activebackground=dict_key,
+        indicatoron=False,
+        relief="raised",
+        borderwidth=4,
+        command=calculation
+        )
+    if dict_key in ("black", "brown", "blue"):
+            band_Color_Radiobuttons.config(foreground="white")
+    else:
+        band_Color_Radiobuttons.config(foreground="black")
+    band_Color_Radiobuttons.grid(row=5, column=column_index+shift, sticky=W, padx=5)
+    tolerance_Band_Color_Group.append(band_Color_Radiobuttons)
+    if dict_key == "grey":
+        shift += 1
+
+temperature_Coefficient_Band_Color_Label = tk.Label(text="Temperature Coefficient Color:", width=25, anchor=W, background="#36CC95")
+temperature_Coefficient_Band_Color_Label.grid(row=6, column=0, padx=5, pady=10)
+for column_index, (dict_key, dict_value) in enumerate(temperatureCoefficientColorDictionary.items()):
+    band_Color_Radiobuttons = tk.Radiobutton(
+        root,
+        text=dict_key,
+        variable=temperature_Coefficient_Band_Color_Value,
+        value=dict_value,
+        width=7,
+        background=dict_key,
+        selectcolor="#A7F3D0",
+        activebackground=dict_key,
+        indicatoron=False,
+        relief="raised",
+        borderwidth=4,
+        command=calculation
+        )
+    if dict_key in ("black", "brown", "blue"):
+            band_Color_Radiobuttons.config(foreground="white")
+    else:
+        band_Color_Radiobuttons.config(foreground="black")
+    band_Color_Radiobuttons.grid(row=6, column=column_index+1, sticky=W, padx=5)
+    temperature_Coefficient_Band_Color_Group.append(band_Color_Radiobuttons)
+    
+
 
 root.mainloop()
