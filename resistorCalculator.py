@@ -9,12 +9,24 @@ root = tk.Tk()
 root.title("Resistor Calculator")
 root.geometry("1075x320")
 # root.resizable(width=False, height=False)
+# root.configure(background="#FFFFFF")
+
 
 # 3 Band Formula = (10a + b) x d ±20%
 # 4 Band Formula = (10a + b) x d ±e%
 # 5 Band Formula = (100a + 10b + c) x d ±e%
 # 6 Band Formula = (100a + 10b + c) x d ±e%  f ppm/K
         
+def ohm_format(ohm):
+    if ohm >= 1_000_000_000:
+        return f"{round(ohm / 1_000_000_000, 2):g} GΩ"
+    elif ohm >= 1_000_000:
+        return f"{round(ohm / 1_000_000, 2):g} MΩ"
+    elif ohm >= 1_000:
+        return f"{round(ohm / 1_000, 2):g} kΩ"
+    else:
+        return f"{round(ohm, 2):g} Ω"
+
 
 def calculation():
 
@@ -36,8 +48,8 @@ def calculation():
             min_resistance = (resistance * (1-tolerance/100))
             max_resistance = (resistance * (1+tolerance/100))
 
-            answer_Label.config(text=f"{resistance}Ω  ±20%")
-            range_Label.config(text=f"{min_resistance}Ω - {max_resistance}Ω")
+            answer_Label.config(text=f"{ohm_format(resistance)}  ±20%")
+            range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
     if bandNumberSelected == numberOfBandsList[1]:  # 4 Band Formula = (10a + b) x d ±e%
         if "None" in (a, b, d, e):
@@ -48,8 +60,8 @@ def calculation():
             min_resistance = (resistance * (1-tolerance/100))
             max_resistance = (resistance * (1+tolerance/100))
 
-            answer_Label.config(text=f"{resistance}Ω  ±{float(e)*100}%")
-            range_Label.config(text=f"{min_resistance}Ω - {max_resistance}Ω")
+            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100}%")
+            range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
     if bandNumberSelected == numberOfBandsList[2]:  # 5 Band Formula = (100a + 10b + c) x d ±e%
         if "None" in (a, b, c, d, e):
@@ -60,8 +72,8 @@ def calculation():
             min_resistance = (resistance * (1-tolerance/100))
             max_resistance = (resistance * (1+tolerance/100))
 
-            answer_Label.config(text=f"{resistance}Ω  ±{float(e)*100}%")
-            range_Label.config(text=f"{min_resistance}Ω - {max_resistance}Ω")
+            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100}%")
+            range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
     if bandNumberSelected == numberOfBandsList[3]:  # 6 Band Formula = (100a + 10b + c) x d ±e%  f ppm/K
         if "None" in (a, b, c, d, e, f):
@@ -72,10 +84,8 @@ def calculation():
             min_resistance = (resistance * (1-tolerance/100))
             max_resistance = (resistance * (1+tolerance/100))
 
-            answer_Label.config(text=f"{resistance}Ω  ±{float(e)*100}% {int(f)}ppm/K")
-            range_Label.config(text=f"{min_resistance}Ω - {max_resistance}Ω")
-    
-
+            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100}% {int(f)}ppm/K")
+            range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
 
 
@@ -241,14 +251,14 @@ bandNumberSelection.grid(row=0, column=1, pady=20, sticky=W)
 answer_Name_Label = tk.Label(root, text="Answer: ", anchor="center")
 answer_Name_Label.grid(row=0, column=4)
 
-answer_Label = tk.Label(root, text="Incomplete Resistor", font=("", 12, "bold"), background="grey")
+answer_Label = tk.Label(root, text="Incomplete Resistor", font=("", 12, "bold"))
 answer_Label.grid(row=0, column=5, columnspan=3, sticky=W)
 
 # 8.Column range
 range_Name_Label = tk.Label(root, text="Range: ", anchor="center")
 range_Name_Label.grid(row=0, column=8)
 
-range_Label = tk.Label(root, text="Incomplete Resistor", font=("", 12, "bold"), background="grey")
+range_Label = tk.Label(root, text="Incomplete Resistor", font=("", 12, "bold"))
 range_Label.grid(row=0, column=9, columnspan=3, sticky=W)
 
 
