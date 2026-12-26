@@ -3,29 +3,23 @@ from tkinter import ttk
 from tkinter import W
 
 
-
-
 root = tk.Tk()
 root.title("Resistor Calculator")
 root.geometry("1075x320")
-# root.resizable(width=False, height=False)
-# root.configure(background="#FFFFFF")
+root.resizable(width=False, height=False)
 
 
-# 3 Band Formula = (10a + b) x d ±20%
-# 4 Band Formula = (10a + b) x d ±e%
-# 5 Band Formula = (100a + 10b + c) x d ±e%
-# 6 Band Formula = (100a + 10b + c) x d ±e%  f ppm/K
-        
+# Known: 999999 -> "1000 kΩ" | 999999999 -> "1000 MΩ"
 def ohm_format(ohm):
     if ohm >= 1_000_000_000:
-        return f"{round(ohm / 1_000_000_000, 2):g} GΩ"
+        return f"{ohm / 1_000_000_000:.5g} GΩ"
     elif ohm >= 1_000_000:
-        return f"{round(ohm / 1_000_000, 2):g} MΩ"
+        return f"{ohm / 1_000_000:.5g} MΩ"
     elif ohm >= 1_000:
-        return f"{round(ohm / 1_000, 2):g} kΩ"
+        return f"{ohm / 1_000:.5g} kΩ"
     else:
-        return f"{round(ohm, 2):g} Ω"
+        return f"{ohm:.5g} Ω"
+
 
 
 def calculation():
@@ -42,6 +36,7 @@ def calculation():
     if bandNumberSelected == numberOfBandsList[0]:  # 3 Band Formula = (10a + b) x d ±20%
         if "None" in (a, b, d):
             answer_Label.config(text="Incomplete Resistor")
+            range_Label.config(text="Incomplete Resistor")
         else:
             resistance = ((10*int(a) + int(b)) * float(d))
             tolerance = 20
@@ -54,37 +49,40 @@ def calculation():
     if bandNumberSelected == numberOfBandsList[1]:  # 4 Band Formula = (10a + b) x d ±e%
         if "None" in (a, b, d, e):
             answer_Label.config(text="Incomplete Resistor")
+            range_Label.config(text="Incomplete Resistor")
         else:
             resistance = ((10*int(a) + int(b)) * float(d))
             tolerance = float(e)
-            min_resistance = (resistance * (1-tolerance/100))
-            max_resistance = (resistance * (1+tolerance/100))
+            min_resistance = (resistance * (1-tolerance))
+            max_resistance = (resistance * (1+tolerance))
 
-            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100}%")
+            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100:g}%")
             range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
     if bandNumberSelected == numberOfBandsList[2]:  # 5 Band Formula = (100a + 10b + c) x d ±e%
         if "None" in (a, b, c, d, e):
             answer_Label.config(text="Incomplete Resistor")
+            range_Label.config(text="Incomplete Resistor")
         else:
             resistance = ((100*int(a) + 10*int(b) + int(c)) * float(d))
             tolerance = float(e)
-            min_resistance = (resistance * (1-tolerance/100))
-            max_resistance = (resistance * (1+tolerance/100))
+            min_resistance = (resistance * (1-tolerance))
+            max_resistance = (resistance * (1+tolerance))
 
-            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100}%")
+            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100:g}%")
             range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
     if bandNumberSelected == numberOfBandsList[3]:  # 6 Band Formula = (100a + 10b + c) x d ±e%  f ppm/K
         if "None" in (a, b, c, d, e, f):
             answer_Label.config(text="Incomplete Resistor")
+            range_Label.config(text="Incomplete Resistor")
         else:
             resistance = ((100*int(a) + 10*int(b) + int(c)) * float(d))
             tolerance = float(e)
-            min_resistance = (resistance * (1-tolerance/100))
-            max_resistance = (resistance * (1+tolerance/100))
+            min_resistance = (resistance * (1-tolerance))
+            max_resistance = (resistance * (1+tolerance))
 
-            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100}% {int(f)}ppm/K")
+            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100:g}% {int(f)}ppm/K")
             range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
 
@@ -104,7 +102,6 @@ def updateLayout(event):
     answer_Label.config(text="Incomplete Resistor")
     range_Label.config(text="Incomplete Resistor")
 
-    
 
     if bandNumberSelected == numberOfBandsList[0]: # 3 Band
         third_Band_Color_Label.grid_remove()
@@ -165,6 +162,7 @@ def updateLayout(event):
             radiobuttons.grid()
 
 
+
 # Constant Values
 numberOfBandsList = [
     " 3 Band", 
@@ -221,6 +219,7 @@ temperatureCoefficientColorDictionary = {
     "violet" : 5,
     "grey" : 1
 }
+
 
 
 # Selections | (value="None") -> to set value to None 
