@@ -102,64 +102,14 @@ def updateLayout(event):
     answer_Label.config(text="Incomplete Resistor")
     range_Label.config(text="Incomplete Resistor")
 
-
-    if bandNumberSelected == numberOfBandsList[0]: # 3 Band
-        third_Band_Color_Label.grid_remove()
-        for radiobuttons in third_Band_Color_Selected_Group:
-            radiobuttons.grid_remove()
-        third_Band_Color_Selected_Value.set("None")
-
-        tolerance_Band_Color_Label.grid_remove()
-        for radiobuttons in tolerance_Band_Color_Group:
-            radiobuttons.grid_remove()
-        tolerance_Band_Color_Value.set("None")
-
-        temperature_Coefficient_Band_Color_Label.grid_remove()
-        for radiobuttons in temperature_Coefficient_Band_Color_Group:
-            radiobuttons.grid_remove()
-        temperature_Coefficient_Band_Color_Value.set("None")
-
-    elif bandNumberSelected == numberOfBandsList[1]: # 4 Band
-        third_Band_Color_Label.grid_remove()
-        for radiobuttons in third_Band_Color_Selected_Group:
-            radiobuttons.grid_remove()
-        third_Band_Color_Selected_Value.set("None")
-
-        tolerance_Band_Color_Label.grid()
-        for radiobuttons in tolerance_Band_Color_Group:
-            radiobuttons.grid()
-        
-        temperature_Coefficient_Band_Color_Label.grid_remove()
-        for radiobuttons in temperature_Coefficient_Band_Color_Group:
-            radiobuttons.grid_remove()
-        temperature_Coefficient_Band_Color_Value.set("None")
-
-    elif bandNumberSelected == numberOfBandsList[2]: # 5 Band
-        third_Band_Color_Label.grid()
-        for radiobuttons in third_Band_Color_Selected_Group:
-            radiobuttons.grid()
-
-        tolerance_Band_Color_Label.grid()
-        for radiobuttons in tolerance_Band_Color_Group:
-            radiobuttons.grid()
-
-        temperature_Coefficient_Band_Color_Label.grid_remove()
-        for radiobuttons in temperature_Coefficient_Band_Color_Group:
-            radiobuttons.grid_remove()
-        temperature_Coefficient_Band_Color_Value.set("None")
-
-    else: # 6 Band
-        third_Band_Color_Label.grid()
-        for radiobuttons in third_Band_Color_Selected_Group:
-            radiobuttons.grid()
-        
-        tolerance_Band_Color_Label.grid()
-        for radiobuttons in tolerance_Band_Color_Group:
-            radiobuttons.grid()
-
-        temperature_Coefficient_Band_Color_Label.grid() # 6 Band
-        for radiobuttons in temperature_Coefficient_Band_Color_Group:
-            radiobuttons.grid()
+    # Show or hide each group (label + radiobuttons) according to the band table.
+    for group_name, visible in layout_information_dictionary[bandNumberSelected].items():
+        label, buttons = group_widgets[group_name]
+        for widget in [label] + buttons:
+            if visible:
+                widget.grid()
+            else:
+                widget.grid_remove()
 
 
 
@@ -170,6 +120,32 @@ numberOfBandsList = [
     " 5 Band", 
     " 6 Band"
     ]
+layout_information_dictionary = {
+    " 3 Band": {"first_Band_Color_Selected_Group" : True, 
+                "second_Band_Color_Selected_Group" : True, 
+                "third_Band_Color_Selected_Group" : False, 
+                "multiplier_Band_Color_Group" : True, 
+                "tolerance_Band_Color_Group" : False, 
+                "temperature_Coefficient_Band_Color_Group" : False}, 
+    " 4 Band": {"first_Band_Color_Selected_Group" : True, 
+                "second_Band_Color_Selected_Group" : True, 
+                "third_Band_Color_Selected_Group" : False, 
+                "multiplier_Band_Color_Group" : True, 
+                "tolerance_Band_Color_Group" : True, 
+                "temperature_Coefficient_Band_Color_Group" : False}, 
+    " 5 Band": {"first_Band_Color_Selected_Group" : True, 
+                "second_Band_Color_Selected_Group" : True, 
+                "third_Band_Color_Selected_Group" : True, 
+                "multiplier_Band_Color_Group" : True, 
+                "tolerance_Band_Color_Group" : True, 
+                "temperature_Coefficient_Band_Color_Group" : False}, 
+    " 6 Band": {"first_Band_Color_Selected_Group" : True, 
+                "second_Band_Color_Selected_Group" : True, 
+                "third_Band_Color_Selected_Group" : True, 
+                "multiplier_Band_Color_Group" : True, 
+                "tolerance_Band_Color_Group" : True, 
+                "temperature_Coefficient_Band_Color_Group" : True}
+}
 bandColorsDictionary = {
     "black" : 0,
     "brown" : 1,
@@ -408,6 +384,16 @@ for column_index, (dict_key, dict_value) in enumerate(temperatureCoefficientColo
     band_Color_Radiobuttons.grid(row=6, column=column_index+1, sticky=W, padx=5)
     temperature_Coefficient_Band_Color_Group.append(band_Color_Radiobuttons)
     
+
+# Group name -> (label, radiobutton list). Must come after all groups are built.
+group_widgets = {
+    "first_Band_Color_Selected_Group": (first_Band_Color_Label, first_Band_Color_Selected_Group),
+    "second_Band_Color_Selected_Group": (second_Band_Color_Label, second_Band_Color_Selected_Group),
+    "third_Band_Color_Selected_Group": (third_Band_Color_Label, third_Band_Color_Selected_Group),
+    "multiplier_Band_Color_Group": (multiplier_Band_Color_Label, multiplier_Band_Color_Group),
+    "tolerance_Band_Color_Group": (tolerance_Band_Color_Label, tolerance_Band_Color_Group),
+    "temperature_Coefficient_Band_Color_Group": (temperature_Coefficient_Band_Color_Label, temperature_Coefficient_Band_Color_Group),
+}
 
 
 root.mainloop()
