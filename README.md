@@ -4,6 +4,9 @@ A simple desktop app that calculates the resistance value of a resistor from its
 
 <img width="1076" height="351" alt="image" src="https://github.com/user-attachments/assets/6d8f73a8-da8d-44e4-880d-7306693e06b8" />
 
+## Download
+
+Download `Resistor Calculator.exe` from the [Releases](../../releases) page and double-click to run. No Python needed (Windows only).
 
 ## Features
 
