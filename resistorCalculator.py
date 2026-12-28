@@ -4,6 +4,7 @@ from tkinter import W
 
 
 root = tk.Tk()
+root.iconbitmap("images/colored_resistor.ico")
 root.title("Resistor Calculator")
 root.geometry("1075x320")
 root.resizable(width=False, height=False)
