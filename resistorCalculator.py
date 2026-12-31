@@ -116,31 +116,31 @@ def updateLayout(event):
 
 # Constant Values
 numberOfBandsList = [
-    " 3 Band", 
-    " 4 Band", 
-    " 5 Band", 
-    " 6 Band"
+    "3 Band",
+    "4 Band",
+    "5 Band",
+    "6 Band"
     ]
 layout_information_dictionary = {
-    " 3 Band": {"first_Band_Color_Selected_Group" : True, 
+    "3 Band": {"first_Band_Color_Selected_Group" : True,
                 "second_Band_Color_Selected_Group" : True, 
                 "third_Band_Color_Selected_Group" : False, 
                 "multiplier_Band_Color_Group" : True, 
                 "tolerance_Band_Color_Group" : False, 
                 "temperature_Coefficient_Band_Color_Group" : False}, 
-    " 4 Band": {"first_Band_Color_Selected_Group" : True, 
+    "4 Band": {"first_Band_Color_Selected_Group" : True,
                 "second_Band_Color_Selected_Group" : True, 
                 "third_Band_Color_Selected_Group" : False, 
                 "multiplier_Band_Color_Group" : True, 
                 "tolerance_Band_Color_Group" : True, 
                 "temperature_Coefficient_Band_Color_Group" : False}, 
-    " 5 Band": {"first_Band_Color_Selected_Group" : True, 
+    "5 Band": {"first_Band_Color_Selected_Group" : True,
                 "second_Band_Color_Selected_Group" : True, 
                 "third_Band_Color_Selected_Group" : True, 
                 "multiplier_Band_Color_Group" : True, 
                 "tolerance_Band_Color_Group" : True, 
                 "temperature_Coefficient_Band_Color_Group" : False}, 
-    " 6 Band": {"first_Band_Color_Selected_Group" : True, 
+    "6 Band": {"first_Band_Color_Selected_Group" : True,
                 "second_Band_Color_Selected_Group" : True, 
                 "third_Band_Color_Selected_Group" : True, 
                 "multiplier_Band_Color_Group" : True, 
