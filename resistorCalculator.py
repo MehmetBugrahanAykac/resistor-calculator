@@ -3,11 +3,89 @@ from tkinter import ttk
 from tkinter import W
 
 
-root = tk.Tk()
-root.iconbitmap("images/colored_resistor.ico")
-root.title("Resistor Calculator")
-root.geometry("1075x320")
-root.resizable(width=False, height=False)
+# Constant Values
+numberOfBandsList = [
+    "3 Band",
+    "4 Band",
+    "5 Band",
+    "6 Band"
+    ]
+layout_information_dictionary = {
+    "3 Band": {"first_Band_Color_Selected_Group" : True,
+                "second_Band_Color_Selected_Group" : True, 
+                "third_Band_Color_Selected_Group" : False, 
+                "multiplier_Band_Color_Group" : True, 
+                "tolerance_Band_Color_Group" : False, 
+                "temperature_Coefficient_Band_Color_Group" : False}, 
+    "4 Band": {"first_Band_Color_Selected_Group" : True,
+                "second_Band_Color_Selected_Group" : True, 
+                "third_Band_Color_Selected_Group" : False, 
+                "multiplier_Band_Color_Group" : True, 
+                "tolerance_Band_Color_Group" : True, 
+                "temperature_Coefficient_Band_Color_Group" : False}, 
+    "5 Band": {"first_Band_Color_Selected_Group" : True,
+                "second_Band_Color_Selected_Group" : True, 
+                "third_Band_Color_Selected_Group" : True, 
+                "multiplier_Band_Color_Group" : True, 
+                "tolerance_Band_Color_Group" : True, 
+                "temperature_Coefficient_Band_Color_Group" : False}, 
+    "6 Band": {"first_Band_Color_Selected_Group" : True,
+                "second_Band_Color_Selected_Group" : True, 
+                "third_Band_Color_Selected_Group" : True, 
+                "multiplier_Band_Color_Group" : True, 
+                "tolerance_Band_Color_Group" : True, 
+                "temperature_Coefficient_Band_Color_Group" : True}
+}
+bandColorsDictionary = {
+    "black" : 0,
+    "brown" : 1,
+    "red" : 2,
+    "orange" : 3,
+    "yellow" : 4,
+    "green" : 5,
+    "blue" : 6,
+    "violet" : 7,
+    "grey" : 8,
+    "white" :9,
+}
+multiplierColorsDictionary = {
+    "black" : 1,
+    "brown" : 10,
+    "red" : 100,
+    "orange" : 1000,
+    "yellow" : 10000,
+    "green" : 100000,
+    "blue" : 1000000,
+    "violet" : 10000000,
+    "grey" : 100000000,
+    "white" : 1000000000,
+    "gold" : 0.1,
+    "silver" : 0.01
+}
+toleranceColorsDictionary = {
+    "brown" : 0.0100,
+    "red" : 0.0200,
+    "orange" : 0.0005,
+    "yellow" : 0.0002,
+    "green" : 0.0050,
+    "blue" : 0.0025,
+    "violet" : 0.0010,
+    "grey" : 0.0001,
+    "gold" : 0.0500,
+    "silver" : 0.1000
+}
+temperatureCoefficientColorDictionary = {
+    "black" : 250,
+    "brown" : 100,
+    "red" : 50,
+    "orange" : 15,
+    "yellow" : 25,
+    "green" : 20,
+    "blue" : 10,
+    "violet" : 5,
+    "grey" : 1
+}
+
 
 
 def clear():
@@ -20,6 +98,7 @@ def clear():
     multiplier_Band_Color_Value.set("None")
     tolerance_Band_Color_Value.set("None")
     temperature_Coefficient_Band_Color_Value.set("None")
+
 
 # Known limitations: 999999 -> "1000 kΩ" | 999999999 -> "1000 MΩ"
 def ohm_format(ohm):
@@ -124,91 +203,12 @@ def updateLayout(event):
                 widget.grid_remove()
 
 
-
-# Constant Values
-numberOfBandsList = [
-    "3 Band",
-    "4 Band",
-    "5 Band",
-    "6 Band"
-    ]
-layout_information_dictionary = {
-    "3 Band": {"first_Band_Color_Selected_Group" : True,
-                "second_Band_Color_Selected_Group" : True, 
-                "third_Band_Color_Selected_Group" : False, 
-                "multiplier_Band_Color_Group" : True, 
-                "tolerance_Band_Color_Group" : False, 
-                "temperature_Coefficient_Band_Color_Group" : False}, 
-    "4 Band": {"first_Band_Color_Selected_Group" : True,
-                "second_Band_Color_Selected_Group" : True, 
-                "third_Band_Color_Selected_Group" : False, 
-                "multiplier_Band_Color_Group" : True, 
-                "tolerance_Band_Color_Group" : True, 
-                "temperature_Coefficient_Band_Color_Group" : False}, 
-    "5 Band": {"first_Band_Color_Selected_Group" : True,
-                "second_Band_Color_Selected_Group" : True, 
-                "third_Band_Color_Selected_Group" : True, 
-                "multiplier_Band_Color_Group" : True, 
-                "tolerance_Band_Color_Group" : True, 
-                "temperature_Coefficient_Band_Color_Group" : False}, 
-    "6 Band": {"first_Band_Color_Selected_Group" : True,
-                "second_Band_Color_Selected_Group" : True, 
-                "third_Band_Color_Selected_Group" : True, 
-                "multiplier_Band_Color_Group" : True, 
-                "tolerance_Band_Color_Group" : True, 
-                "temperature_Coefficient_Band_Color_Group" : True}
-}
-bandColorsDictionary = {
-    "black" : 0,
-    "brown" : 1,
-    "red" : 2,
-    "orange" : 3,
-    "yellow" : 4,
-    "green" : 5,
-    "blue" : 6,
-    "violet" : 7,
-    "grey" : 8,
-    "white" :9,
-}
-multiplierColorsDictionary = {
-    "black" : 1,
-    "brown" : 10,
-    "red" : 100,
-    "orange" : 1000,
-    "yellow" : 10000,
-    "green" : 100000,
-    "blue" : 1000000,
-    "violet" : 10000000,
-    "grey" : 100000000,
-    "white" : 1000000000,
-    "gold" : 0.1,
-    "silver" : 0.01
-}
-toleranceColorsDictionary = {
-    "brown" : 0.0100,
-    "red" : 0.0200,
-    "orange" : 0.0005,
-    "yellow" : 0.0002,
-    "green" : 0.0050,
-    "blue" : 0.0025,
-    "violet" : 0.0010,
-    "grey" : 0.0001,
-    "gold" : 0.0500,
-    "silver" : 0.1000
-}
-temperatureCoefficientColorDictionary = {
-    "black" : 250,
-    "brown" : 100,
-    "red" : 50,
-    "orange" : 15,
-    "yellow" : 25,
-    "green" : 20,
-    "blue" : 10,
-    "violet" : 5,
-    "grey" : 1
-}
-
-
+# GUI
+root = tk.Tk()
+root.iconbitmap("images/colored_resistor.ico")
+root.title("Resistor Calculator")
+root.geometry("1075x320")
+root.resizable(width=False, height=False)
 
 # Selections | (value="None") -> to set value to None 
 first_Band_Color_Selected_Value = tk.StringVar(value="None")
