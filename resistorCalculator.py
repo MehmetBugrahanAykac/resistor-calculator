@@ -186,6 +186,7 @@ def updateLayout(event):
     bandNumberSelected = bandNumberSelection.get()
 
     clear()
+    root.focus()
 
     answer_Label.config(text="Incomplete Resistor")
     range_Label.config(text="Incomplete Resistor")
@@ -217,6 +218,7 @@ def create_radiobuttons(text, row, variable, group, colors, start_column=1):
             indicatoron=False,
             relief="raised",
             borderwidth=4,
+            cursor="hand2",
             command=calculation
         )
         if dict_key in ("black", "brown", "blue"):
@@ -258,7 +260,7 @@ temperature_Coefficient_Band_Color_Selected_Group = []
 number_Of_Bands_Label = tk.Label(root, text="Number of Bands:", width=25)
 number_Of_Bands_Label.grid(row=0, column=0)
 
-bandNumberSelection = ttk.Combobox(root, values=numberOfBandsList, state="readonly", width=9)
+bandNumberSelection = ttk.Combobox(root, values=numberOfBandsList, state="readonly",cursor="hand2", width=9)
 bandNumberSelection.current(3) # 0: 3 Band, 1: 4 Band, 2: 5 Band, 3: 6 Band
 bandNumberSelection.bind("<<ComboboxSelected>>", updateLayout)
 bandNumberSelection.grid(row=0, column=1, pady=20, sticky=W)
@@ -275,7 +277,7 @@ range_Name_Label_Frame.grid(row=0, column=7, columnspan=3, padx=5)
 range_Label = tk.Label(range_Name_Label_Frame, text="Incomplete Resistor", font=("", 12, "bold"), width=20)
 range_Label.grid(columnspan=3, sticky=W)
 
-reset_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwidth=4, command=clear)
+reset_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwidth=4, cursor="hand2", command=clear)
 reset_button.grid(row=0, column=10, padx=5)
 
 
