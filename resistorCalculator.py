@@ -208,8 +208,8 @@ def updateLayout(event):
 
 
 def fonksiyon(text, row, variable, group):
-    first_Band_Color_Label = tk.Label(text=text, width=25, anchor=W, background="#36CC95")
-    first_Band_Color_Label.grid(row=row, column=0, padx=5, pady=10)
+    label = tk.Label(text=text, width=25, anchor=W, background="#36CC95")
+    label.grid(row=row, column=0, padx=5, pady=10)
     for column_index, (dict_key, dict_value) in enumerate(bandColorsDictionary.items()):
         band_Color_Radiobuttons = tk.Radiobutton(
             root,
@@ -231,7 +231,7 @@ def fonksiyon(text, row, variable, group):
             band_Color_Radiobuttons.config(foreground="black")
         band_Color_Radiobuttons.grid(row=row, column=column_index+1, sticky=W, padx=5)
         group.append(band_Color_Radiobuttons)
-    return first_Band_Color_Label
+    return label
 
 
 
