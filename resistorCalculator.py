@@ -207,10 +207,10 @@ def updateLayout(event):
 
 
 
-def fonksiyon(text, row, variable, group):
+def fonksiyon(text, row, variable, group, colors):
     label = tk.Label(text=text, width=25, anchor=W, background="#36CC95")
     label.grid(row=row, column=0, padx=5, pady=10)
-    for column_index, (dict_key, dict_value) in enumerate(bandColorsDictionary.items()):
+    for column_index, (dict_key, dict_value) in enumerate(colors.items()):
         band_Color_Radiobuttons = tk.Radiobutton(
             root,
             text=dict_key,
@@ -254,7 +254,7 @@ temperature_Coefficient_Band_Color_Value = tk.StringVar(value="None")
 first_Band_Color_Selected_Group = []
 second_Band_Color_Selected_Group = []
 third_Band_Color_Selected_Group = []
-multiplier_Band_Color_Group = []
+multiplier_Band_Color_Selected_Group = []
 tolerance_Band_Color_Group = []
 temperature_Coefficient_Band_Color_Group = []
 
@@ -283,33 +283,10 @@ reset_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwid
 reset_button.grid(row=0, column=10, padx=5)
 
 
-first_Band_Color_Label = fonksiyon("1st Band Color:", 1, first_Band_Color_Selected_Value, first_Band_Color_Selected_Group)
-second_Band_Color_Label = fonksiyon("2nd Band Color:", 2, second_Band_Color_Selected_Value, second_Band_Color_Selected_Group)
-third_Band_Color_Label = fonksiyon("3rd Band Color:", 3, third_Band_Color_Selected_Value, third_Band_Color_Selected_Group)
-
-multiplier_Band_Color_Label = tk.Label(text="Multiplier Color:", width=25, anchor=W, background="#36CC95")
-multiplier_Band_Color_Label.grid(row=4, column=0, padx=5, pady=10)
-for column_index, (dict_key, dict_value) in enumerate(multiplierColorsDictionary.items()):
-    band_Color_Radiobuttons = tk.Radiobutton(
-        root,
-        text=dict_key,
-        variable=multiplier_Band_Color_Value,
-        value=dict_value,
-        width=7,
-        background=dict_key,
-        selectcolor="#A7F3D0",
-        activebackground=dict_key,
-        indicatoron=False,
-        relief="raised",
-        borderwidth=4,
-        command=calculation
-        )
-    if dict_key in ("black", "brown", "blue"):
-            band_Color_Radiobuttons.config(foreground="white")
-    else:
-        band_Color_Radiobuttons.config(foreground="black")
-    band_Color_Radiobuttons.grid(row=4, column=column_index+1, sticky=W, padx=5)
-    multiplier_Band_Color_Group.append(band_Color_Radiobuttons)
+first_Band_Color_Label = fonksiyon("1st Band Color:", 1, first_Band_Color_Selected_Value, first_Band_Color_Selected_Group, bandColorsDictionary)
+second_Band_Color_Label = fonksiyon("2nd Band Color:", 2, second_Band_Color_Selected_Value, second_Band_Color_Selected_Group, bandColorsDictionary)
+third_Band_Color_Label = fonksiyon("3rd Band Color:", 3, third_Band_Color_Selected_Value, third_Band_Color_Selected_Group, bandColorsDictionary)
+multiplier_Band_Color_Label = fonksiyon("Multiplier Color:", 4, multiplier_Band_Color_Value, multiplier_Band_Color_Selected_Group, multiplierColorsDictionary)
 
 tolerance_Band_Color_Label = tk.Label(text="Tolerance Color:", width=25, anchor=W, background="#36CC95")
 tolerance_Band_Color_Label.grid(row=5, column=0, padx=5, pady=10)
@@ -368,7 +345,7 @@ group_widgets = {
     "first_Band_Color_Selected_Group": (first_Band_Color_Label, first_Band_Color_Selected_Group),
     "second_Band_Color_Selected_Group": (second_Band_Color_Label, second_Band_Color_Selected_Group),
     "third_Band_Color_Selected_Group": (third_Band_Color_Label, third_Band_Color_Selected_Group),
-    "multiplier_Band_Color_Group": (multiplier_Band_Color_Label, multiplier_Band_Color_Group),
+    "multiplier_Band_Color_Group": (multiplier_Band_Color_Label, multiplier_Band_Color_Selected_Group),
     "tolerance_Band_Color_Group": (tolerance_Band_Color_Label, tolerance_Band_Color_Group),
     "temperature_Coefficient_Band_Color_Group": (temperature_Coefficient_Band_Color_Label, temperature_Coefficient_Band_Color_Group),
 }
