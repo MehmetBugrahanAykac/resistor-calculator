@@ -146,7 +146,7 @@ def calculation():
             answer_Label.config(text=f"{ohm_format(resistance)}  ±20%")
             range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
-    if bandNumberSelected == numberOfBandsList[1]:  # 4 Band Formula = (10a + b) x d ±e%
+    elif bandNumberSelected == numberOfBandsList[1]:  # 4 Band Formula = (10a + b) x d ±e%
         if "None" in (a, b, d, e):
             answer_Label.config(text="Incomplete Resistor")
             range_Label.config(text="Incomplete Resistor")
@@ -159,7 +159,7 @@ def calculation():
             answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100:g}%")
             range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
-    if bandNumberSelected == numberOfBandsList[2]:  # 5 Band Formula = (100a + 10b + c) x d ±e%
+    elif bandNumberSelected == numberOfBandsList[2]:  # 5 Band Formula = (100a + 10b + c) x d ±e%
         if "None" in (a, b, c, d, e):
             answer_Label.config(text="Incomplete Resistor")
             range_Label.config(text="Incomplete Resistor")
@@ -172,7 +172,7 @@ def calculation():
             answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100:g}%")
             range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
-    if bandNumberSelected == numberOfBandsList[3]:  # 6 Band Formula = (100a + 10b + c) x d ±e%  f ppm/K
+    else: # 6 Band Formula = (100a + 10b + c) x d ±e%  f ppm/K
         if "None" in (a, b, c, d, e, f):
             answer_Label.config(text="Incomplete Resistor")
             range_Label.config(text="Incomplete Resistor")
