@@ -1,3 +1,5 @@
+import os
+import sys
 import tkinter as tk
 from tkinter import ttk
 from tkinter import W
@@ -85,6 +87,13 @@ temperatureCoefficientColorDictionary = {
     "violet" : 5,
     "grey" : 1
 }
+
+
+
+def resource_path(relative_path):
+    """PyInstaller ile oluşturulan .exe içindeki dosya yolunu bulur."""
+    base_path = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    return os.path.join(base_path, relative_path)
 
 
 
@@ -205,7 +214,7 @@ def updateLayout(event):
 
 # GUI
 root = tk.Tk()
-root.iconbitmap("images/colored_resistor.ico")
+root.iconbitmap(resource_path("images/app_image.ico"))
 root.title("Resistor Calculator")
 root.geometry("1075x320")
 root.resizable(width=False, height=False)
