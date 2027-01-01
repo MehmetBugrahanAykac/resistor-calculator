@@ -107,12 +107,12 @@ def clear():
     answer_Label.config(text="Incomplete Resistor")
     range_Label.config(text="Incomplete Resistor")
 
-    first_Band_Color_Selected_Value.set("None")
-    second_Band_Color_Selected_Value.set("None")
-    third_Band_Color_Selected_Value.set("None")
-    multiplier_Band_Color_Value.set("None")
-    tolerance_Band_Color_Value.set("None")
-    temperature_Coefficient_Band_Color_Value.set("None")
+    first_Band_Color_Selected_Value.set("")
+    second_Band_Color_Selected_Value.set("")
+    third_Band_Color_Selected_Value.set("")
+    multiplier_Band_Color_Value.set("")
+    tolerance_Band_Color_Value.set("")
+    temperature_Coefficient_Band_Color_Value.set("")
 
 
 # Known limitations: 999999 -> "1000 kΩ" | 999999999 -> "1000 MΩ"
@@ -151,7 +151,7 @@ def calculation():
         needed.append(f)
 
     # Stop if any required selection is missing
-    if "None" in needed:
+    if "" in needed:
         answer_Label.config(text="Incomplete Resistor")
         range_Label.config(text="Incomplete Resistor")
         return
@@ -185,13 +185,7 @@ def updateLayout(event):
 
     bandNumberSelected = bandNumberSelection.get()
 
-    # Reset all selections after band number change.
-    first_Band_Color_Selected_Value.set("None")
-    second_Band_Color_Selected_Value.set("None")
-    third_Band_Color_Selected_Value.set("None")
-    multiplier_Band_Color_Value.set("None")
-    tolerance_Band_Color_Value.set("None")
-    temperature_Coefficient_Band_Color_Value.set("None")
+    clear()
 
     answer_Label.config(text="Incomplete Resistor")
     range_Label.config(text="Incomplete Resistor")
@@ -244,13 +238,13 @@ root.title("Resistor Calculator")
 root.geometry("1075x320")
 root.resizable(width=False, height=False)
 
-# Selections | (value="None") -> to set value to None 
-first_Band_Color_Selected_Value = tk.StringVar(value="None")
-second_Band_Color_Selected_Value = tk.StringVar(value="None")
-third_Band_Color_Selected_Value = tk.StringVar(value="None")
-multiplier_Band_Color_Value = tk.StringVar(value="None")
-tolerance_Band_Color_Value = tk.StringVar(value="None")
-temperature_Coefficient_Band_Color_Value = tk.StringVar(value="None")
+# Selections
+first_Band_Color_Selected_Value = tk.StringVar()
+second_Band_Color_Selected_Value = tk.StringVar()
+third_Band_Color_Selected_Value = tk.StringVar()
+multiplier_Band_Color_Value = tk.StringVar()
+tolerance_Band_Color_Value = tk.StringVar()
+temperature_Coefficient_Band_Color_Value = tk.StringVar()
 
 # Radiobutton groups
 first_Band_Color_Selected_Group = []
