@@ -139,11 +139,11 @@ def calculation():
             range_Label.config(text="Incomplete Resistor")
         else:
             resistance = ((10*int(a) + int(b)) * float(d))
-            tolerance = 20
-            min_resistance = (resistance * (1-tolerance/100))
-            max_resistance = (resistance * (1+tolerance/100))
+            tolerance = 0.2
+            min_resistance = (resistance * (1-tolerance))
+            max_resistance = (resistance * (1+tolerance))
 
-            answer_Label.config(text=f"{ohm_format(resistance)}  ±20%")
+            answer_Label.config(text=f"{ohm_format(resistance)}  ±{tolerance*100:g}%")
             range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
     if bandNumberSelected == numberOfBandsList[1]:  # 4 Band Formula = (10a + b) x d ±e%
