@@ -87,6 +87,12 @@ temperatureCoefficientColorDictionary = {
     "violet" : 5,
     "grey" : 1
 }
+band_config = {
+    " 3 Band": {"digits": 2, "tolerance": 0.2, "has_tcr": False},
+    " 4 Band": {"digits": 2, "tolerance": None, "has_tcr": False},
+    " 5 Band": {"digits": 3, "tolerance": None, "has_tcr": False},
+    " 6 Band": {"digits": 3, "tolerance": None, "has_tcr": True}
+}
 
 
 
