@@ -131,6 +131,7 @@ def ohm_format(ohm):
 def calculation():
 
     bandNumberSelected = bandNumberSelection.get()
+    config = band_config[bandNumberSelected]
 
     a = first_Band_Color_Selected_Value.get()
     b = second_Band_Color_Selected_Value.get()
@@ -139,57 +140,44 @@ def calculation():
     e = tolerance_Band_Color_Value.get()
     f = temperature_Coefficient_Band_Color_Value.get()
 
-    if bandNumberSelected == numberOfBandsList[0]:  # 3 Band Formula = (10a + b) x d ±20%
-        if "None" in (a, b, d):
-            answer_Label.config(text="Incomplete Resistor")
-            range_Label.config(text="Incomplete Resistor")
-        else:
-            resistance = ((10*int(a) + int(b)) * float(d))
-            tolerance = 0.2
-            min_resistance = (resistance * (1-tolerance))
-            max_resistance = (resistance * (1+tolerance))
+    # How many digit bands this resistor has
+    digits = [a, b, c][:config["digits"]]
 
-            answer_Label.config(text=f"{ohm_format(resistance)}  ±{tolerance*100:g}%")
-            range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
+    # Which color selections must be filled in
+    needed = digits + [d]
+    if config["tolerance"] is None:
+        needed.append(e)
+    if config["has_tcr"]:
+        needed.append(f)
 
-    elif bandNumberSelected == numberOfBandsList[1]:  # 4 Band Formula = (10a + b) x d ±e%
-        if "None" in (a, b, d, e):
-            answer_Label.config(text="Incomplete Resistor")
-            range_Label.config(text="Incomplete Resistor")
-        else:
-            resistance = ((10*int(a) + int(b)) * float(d))
-            tolerance = float(e)
-            min_resistance = (resistance * (1-tolerance))
-            max_resistance = (resistance * (1+tolerance))
+    # Stop if any required selection is missing
+    if "None" in needed:
+        answer_Label.config(text="Incomplete Resistor")
+        range_Label.config(text="Incomplete Resistor")
+        return
 
-            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100:g}%")
-            range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
+    # Build the number from the digits, then apply the multiplier
+    number = 0
+    for digit in digits:
+        number = number * 10 + int(digit)
+    resistance = number * float(d)
 
-    elif bandNumberSelected == numberOfBandsList[2]:  # 5 Band Formula = (100a + 10b + c) x d ±e%
-        if "None" in (a, b, c, d, e):
-            answer_Label.config(text="Incomplete Resistor")
-            range_Label.config(text="Incomplete Resistor")
-        else:
-            resistance = ((100*int(a) + 10*int(b) + int(c)) * float(d))
-            tolerance = float(e)
-            min_resistance = (resistance * (1-tolerance))
-            max_resistance = (resistance * (1+tolerance))
+    # Tolerance: fixed value from config or the selected color
+    if config["tolerance"] is None:
+        tolerance = float(e)
+    else:
+        tolerance = config["tolerance"]
 
-            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100:g}%")
-            range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
+    # Range and labels
+    min_resistance = resistance * (1 - tolerance)
+    max_resistance = resistance * (1 + tolerance)
 
-    else: # 6 Band Formula = (100a + 10b + c) x d ±e%  f ppm/K
-        if "None" in (a, b, c, d, e, f):
-            answer_Label.config(text="Incomplete Resistor")
-            range_Label.config(text="Incomplete Resistor")
-        else:
-            resistance = ((100*int(a) + 10*int(b) + int(c)) * float(d))
-            tolerance = float(e)
-            min_resistance = (resistance * (1-tolerance))
-            max_resistance = (resistance * (1+tolerance))
+    answer_text = f"{ohm_format(resistance)}  ±{tolerance*100:g}%"
+    if config["has_tcr"]:
+        answer_text += f" {int(f)}ppm/K"
 
-            answer_Label.config(text=f"{ohm_format(resistance)}  ±{float(e)*100:g}% {int(f)}ppm/K")
-            range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
+    answer_Label.config(text=answer_text)
+    range_Label.config(text=f"{ohm_format(min_resistance)} - {ohm_format(max_resistance)}")
 
 
 
