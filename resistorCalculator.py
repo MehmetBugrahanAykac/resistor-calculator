@@ -10,7 +10,18 @@ root.geometry("1075x320")
 root.resizable(width=False, height=False)
 
 
-# Known: 999999 -> "1000 kΩ" | 999999999 -> "1000 MΩ"
+def clear():
+    answer_Label.config(text="Incomplete Resistor")
+    range_Label.config(text="Incomplete Resistor")
+
+    first_Band_Color_Selected_Value.set("None")
+    second_Band_Color_Selected_Value.set("None")
+    third_Band_Color_Selected_Value.set("None")
+    multiplier_Band_Color_Value.set("None")
+    tolerance_Band_Color_Value.set("None")
+    temperature_Coefficient_Band_Color_Value.set("None")
+
+# Known limitations: 999999 -> "1000 kΩ" | 999999999 -> "1000 MΩ"
 def ohm_format(ohm):
     if ohm >= 1_000_000_000:
         return f"{ohm / 1_000_000_000:.5g} GΩ"
@@ -224,18 +235,20 @@ bandNumberSelection.current(3) # 0: 3 Band, 1: 4 Band, 2: 5 Band, 3: 6 Band
 bandNumberSelection.bind("<<ComboboxSelected>>", updateLayout)
 bandNumberSelection.grid(row=0, column=1, pady=20, sticky=W)
 
-answer_Name_Label = tk.Label(root, text="Answer: ", anchor="center")
-answer_Name_Label.grid(row=0, column=4)
+answer_Name_Label_Frame = tk.LabelFrame(root, text="Result", labelanchor="nw")
+answer_Name_Label_Frame.grid(row=0, column=4, columnspan=3, padx=5)
 
-answer_Label = tk.Label(root, text="Incomplete Resistor", font=("", 12, "bold"))
-answer_Label.grid(row=0, column=5, columnspan=3, sticky=W)
+answer_Label = tk.Label(answer_Name_Label_Frame, text="Incomplete Resistor", font=("", 12, "bold"), width=20)
+answer_Label.grid(columnspan=3, sticky=W)
 
-# 8.Column range
-range_Name_Label = tk.Label(root, text="Range: ", anchor="center")
-range_Name_Label.grid(row=0, column=8)
+range_Name_Label_Frame = tk.LabelFrame(root, text="Range", labelanchor="nw")
+range_Name_Label_Frame.grid(row=0, column=7, columnspan=3, padx=5)
 
-range_Label = tk.Label(root, text="Incomplete Resistor", font=("", 12, "bold"))
-range_Label.grid(row=0, column=9, columnspan=3, sticky=W)
+range_Label = tk.Label(range_Name_Label_Frame, text="Incomplete Resistor", font=("", 12, "bold"), width=20)
+range_Label.grid(columnspan=3, sticky=W)
+
+reset_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwidth=4, command=clear)
+reset_button.grid(row=0, column=10, padx=5)
 
 
 first_Band_Color_Label = tk.Label(text="1st Band Color:", width=25, anchor=W, background="#36CC95")
