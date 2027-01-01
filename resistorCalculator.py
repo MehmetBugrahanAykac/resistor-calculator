@@ -207,7 +207,7 @@ def updateLayout(event):
 
 
 
-def fonksiyon(text, row, variable, group, colors, start_column=1):
+def create_radiobuttons(text, row, variable, group, colors, start_column=1):
     label = tk.Label(text=text, width=25, anchor=W, background="#36CC95")
     label.grid(row=row, column=0, padx=5, pady=10)
     for column_index, (dict_key, dict_value) in enumerate(colors.items()):
@@ -285,12 +285,12 @@ reset_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwid
 reset_button.grid(row=0, column=10, padx=5)
 
 
-first_Band_Color_Label = fonksiyon("1st Band Color:", 1, first_Band_Color_Selected_Value, first_Band_Color_Selected_Group, bandColorsDictionary)
-second_Band_Color_Label = fonksiyon("2nd Band Color:", 2, second_Band_Color_Selected_Value, second_Band_Color_Selected_Group, bandColorsDictionary)
-third_Band_Color_Label = fonksiyon("3rd Band Color:", 3, third_Band_Color_Selected_Value, third_Band_Color_Selected_Group, bandColorsDictionary)
-multiplier_Band_Color_Label = fonksiyon("Multiplier Color:", 4, multiplier_Band_Color_Value, multiplier_Band_Color_Selected_Group, multiplierColorsDictionary)
-tolerance_Band_Color_Label = fonksiyon("Tolerance Color:", 5, tolerance_Band_Color_Value, tolerance_Band_Color_Group, toleranceColorsDictionary, 2)
-temperature_Coefficient_Band_Color_Label = fonksiyon("Temperature Coefficient Color:", 6, temperature_Coefficient_Band_Color_Value, temperature_Coefficient_Band_Color_Selected_Group, temperatureCoefficientColorDictionary)
+first_Band_Color_Label = create_radiobuttons("1st Band Color:", 1, first_Band_Color_Selected_Value, first_Band_Color_Selected_Group, bandColorsDictionary)
+second_Band_Color_Label = create_radiobuttons("2nd Band Color:", 2, second_Band_Color_Selected_Value, second_Band_Color_Selected_Group, bandColorsDictionary)
+third_Band_Color_Label = create_radiobuttons("3rd Band Color:", 3, third_Band_Color_Selected_Value, third_Band_Color_Selected_Group, bandColorsDictionary)
+multiplier_Band_Color_Label = create_radiobuttons("Multiplier Color:", 4, multiplier_Band_Color_Value, multiplier_Band_Color_Selected_Group, multiplierColorsDictionary)
+tolerance_Band_Color_Label = create_radiobuttons("Tolerance Color:", 5, tolerance_Band_Color_Value, tolerance_Band_Color_Group, toleranceColorsDictionary, 2)
+temperature_Coefficient_Band_Color_Label = create_radiobuttons("Temperature Coefficient Color:", 6, temperature_Coefficient_Band_Color_Value, temperature_Coefficient_Band_Color_Selected_Group, temperatureCoefficientColorDictionary)
     
 
 # Group name -> (label, radiobutton list). Must come after all groups are built.
