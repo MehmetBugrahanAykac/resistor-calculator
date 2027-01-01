@@ -206,6 +206,35 @@ def updateLayout(event):
                 widget.grid_remove()
 
 
+
+def fonksiyon(text, row, variable, group):
+    first_Band_Color_Label = tk.Label(text=text, width=25, anchor=W, background="#36CC95")
+    first_Band_Color_Label.grid(row=row, column=0, padx=5, pady=10)
+    for column_index, (dict_key, dict_value) in enumerate(bandColorsDictionary.items()):
+        band_Color_Radiobuttons = tk.Radiobutton(
+            root,
+            text=dict_key,
+            variable=variable,
+            value=dict_value,
+            width=7,
+            background=dict_key,
+            selectcolor="#A7F3D0",
+            activebackground=dict_key,
+            indicatoron=False,
+            relief="raised",
+            borderwidth=4,
+            command=calculation
+        )
+        if dict_key in ("black", "brown", "blue"):
+            band_Color_Radiobuttons.config(foreground="white")
+        else:
+            band_Color_Radiobuttons.config(foreground="black")
+        band_Color_Radiobuttons.grid(row=row, column=column_index+1, sticky=W, padx=5)
+        group.append(band_Color_Radiobuttons)
+    return first_Band_Color_Label
+
+
+
 # GUI
 root = tk.Tk()
 root.iconbitmap(resource_path("images/app_image.ico"))
@@ -254,29 +283,7 @@ reset_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwid
 reset_button.grid(row=0, column=10, padx=5)
 
 
-first_Band_Color_Label = tk.Label(text="1st Band Color:", width=25, anchor=W, background="#36CC95")
-first_Band_Color_Label.grid(row=1, column=0, padx=5, pady=10)
-for column_index, (dict_key, dict_value) in enumerate(bandColorsDictionary.items()):
-    band_Color_Radiobuttons = tk.Radiobutton(
-        root,
-        text=dict_key,
-        variable=first_Band_Color_Selected_Value,
-        value=dict_value,
-        width=7,
-        background=dict_key,
-        selectcolor="#A7F3D0",
-        activebackground=dict_key,
-        indicatoron=False,
-        relief="raised",
-        borderwidth=4,
-        command=calculation
-    )
-    if dict_key in ("black", "brown", "blue"):
-        band_Color_Radiobuttons.config(foreground="white")
-    else:
-        band_Color_Radiobuttons.config(foreground="black")
-    band_Color_Radiobuttons.grid(row=1, column=column_index+1, sticky=W, padx=5)
-    first_Band_Color_Selected_Group.append(band_Color_Radiobuttons)
+first_Band_Color_Label = fonksiyon("1st Band Color:", 1, first_Band_Color_Selected_Value, first_Band_Color_Selected_Group)
 
 second_Band_Color_Label = tk.Label(text="2nd Band Color:", width=25, anchor=W, background="#36CC95")
 second_Band_Color_Label.grid(row=2, column=0, padx=5, pady=10)
