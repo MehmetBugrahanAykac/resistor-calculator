@@ -229,6 +229,8 @@ def fonksiyon(text, row, variable, group, colors, start_column=1):
             band_Color_Radiobuttons.config(foreground="white")
         else:
             band_Color_Radiobuttons.config(foreground="black")
+        if text == "Tolerance Color:" and dict_key == "gold":
+            start_column += 1
         band_Color_Radiobuttons.grid(row=row, column=column_index+start_column, sticky=W, padx=5)
         group.append(band_Color_Radiobuttons)
     return label
@@ -287,35 +289,8 @@ first_Band_Color_Label = fonksiyon("1st Band Color:", 1, first_Band_Color_Select
 second_Band_Color_Label = fonksiyon("2nd Band Color:", 2, second_Band_Color_Selected_Value, second_Band_Color_Selected_Group, bandColorsDictionary)
 third_Band_Color_Label = fonksiyon("3rd Band Color:", 3, third_Band_Color_Selected_Value, third_Band_Color_Selected_Group, bandColorsDictionary)
 multiplier_Band_Color_Label = fonksiyon("Multiplier Color:", 4, multiplier_Band_Color_Value, multiplier_Band_Color_Selected_Group, multiplierColorsDictionary)
+tolerance_Band_Color_Label = fonksiyon("Tolerance Color:", 5, tolerance_Band_Color_Value, tolerance_Band_Color_Group, toleranceColorsDictionary, 2)
 temperature_Coefficient_Band_Color_Label = fonksiyon("Temperature Coefficient Color:", 6, temperature_Coefficient_Band_Color_Value, temperature_Coefficient_Band_Color_Selected_Group, temperatureCoefficientColorDictionary)
-
-tolerance_Band_Color_Label = tk.Label(text="Tolerance Color:", width=25, anchor=W, background="#36CC95")
-tolerance_Band_Color_Label.grid(row=5, column=0, padx=5, pady=10)
-shift = 2
-for column_index, (dict_key, dict_value) in enumerate(toleranceColorsDictionary.items()):
-    band_Color_Radiobuttons = tk.Radiobutton(
-        root,
-        text=dict_key,
-        variable=tolerance_Band_Color_Value,
-        value=dict_value,
-        width=7,
-        background=dict_key,
-        selectcolor="#A7F3D0",
-        activebackground=dict_key,
-        indicatoron=False,
-        relief="raised",
-        borderwidth=4,
-        command=calculation
-        )
-    if dict_key in ("black", "brown", "blue"):
-            band_Color_Radiobuttons.config(foreground="white")
-    else:
-        band_Color_Radiobuttons.config(foreground="black")
-    band_Color_Radiobuttons.grid(row=5, column=column_index+shift, sticky=W, padx=5)
-    tolerance_Band_Color_Group.append(band_Color_Radiobuttons)
-    if dict_key == "grey":
-        shift += 1
-
     
 
 # Group name -> (label, radiobutton list). Must come after all groups are built.
