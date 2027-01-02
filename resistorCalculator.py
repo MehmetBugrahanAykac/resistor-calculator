@@ -300,6 +300,19 @@ def update_text_colors(variable, group):
     
 
 
+def copy_label(event):
+    label = event.widget
+    text_to_copy = label.cget("text")
+    if text_to_copy in ("Incomplete Resistor", "Copied!"):
+        return
+
+    root.clipboard_clear()
+    root.clipboard_append(text_to_copy)
+    label.config(text="Copied!")
+    root.after(1500, calculation)
+
+
+
 # GUI
 root = tk.Tk()
 root.iconbitmap(resource_path("images/app_image.ico"))
@@ -344,6 +357,10 @@ range_frame.grid(row=0, column=7, columnspan=3, padx=5)
 
 range_label = tk.Label(range_frame, text="Incomplete Resistor", font=("", 12, "bold"), width=20)
 range_label.grid(columnspan=3, sticky=W)
+
+for label in (result_label, range_label):
+    label.config(cursor="hand2")
+    label.bind("<Button-1>", copy_label)
 
 clear_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwidth=4, cursor="hand2", command=clear_color_selections)
 clear_button.grid(row=0, column=10, padx=5)
