@@ -196,7 +196,6 @@ def calculation():
 
 
 
-
 def update_layout(event):
 
     band_count_selection = band_count_combobox.get()
@@ -242,6 +241,7 @@ def create_radiobuttons(name, row, variable, group, colors, start_column=1):
             start_column += 1
         band_color_radiobuttons.grid(row=row, column=column_index+start_column, sticky=W, padx=5)
         group.append(band_color_radiobuttons)
+    variable.trace_add("write", lambda *args: update_text_colors(variable, group))
     return label
 
 
@@ -283,6 +283,21 @@ def toggle_color_mode():
         for widget in band_label_widgets:
             widget.configure(foreground=color_theme_dict["light"]["text"], background=color_theme_dict["light"]["bg2"])
         color_mode = "light"
+
+
+
+def update_text_colors(variable, group):
+    selected_value = variable.get()
+    for button in group:
+        is_selected = str(button.cget("value")) == selected_value
+        color_name = button.cget("text")
+        if is_selected:
+            button.config(foreground="black")
+        elif color_name in ("black", "brown", "blue"):
+            button.config(foreground="white")
+        else:
+            button.config(foreground="black")
+    
 
 
 # GUI
