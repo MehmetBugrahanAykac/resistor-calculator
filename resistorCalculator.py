@@ -5,6 +5,15 @@ from tkinter import ttk
 from tkinter import W
 
 
+# Theme Colors
+mode = "light"
+dark_text_color = "#000000"
+dark_background_color = "#0f0f0f"
+dark_background_color_2 = "#272727"
+light_text_color = "#ffffff"
+light_background_color = "#f0f0f0"
+light_background_color_2 = "#d8d8d8"
+
 # Constant Values
 numberOfBandsList = [
     "3 Band",
@@ -203,7 +212,7 @@ def updateLayout(event):
 
 
 def create_radiobuttons(text, row, variable, group, colors, start_column=1):
-    label = tk.Label(text=text, width=25, anchor=W, background="#36CC95")
+    label = tk.Label(text=text, width=25, anchor=W, background=light_background_color_2)
     label.grid(row=row, column=0, padx=5, pady=10)
     for column_index, (dict_key, dict_value) in enumerate(colors.items()):
         band_Color_Radiobuttons = tk.Radiobutton(
@@ -232,6 +241,45 @@ def create_radiobuttons(text, row, variable, group, colors, start_column=1):
     return label
 
 
+    
+def theme():
+    global mode
+
+    standart_widgets = [
+                number_Of_Bands_Label,
+                answer_Name_Label_Frame,
+                answer_Label,
+                range_Name_Label_Frame,
+                range_Label,
+                clear_button,
+                theme_button
+    
+            ]
+    
+    band_label_widgets = [
+                first_Band_Color_Label,
+                second_Band_Color_Label,
+                third_Band_Color_Label,
+                multiplier_Band_Color_Label,
+                tolerance_Band_Color_Label,
+                temperature_Coefficient_Band_Color_Label,
+            ]
+
+    if mode == "light":
+        root.configure(background=dark_background_color)
+        for widget in standart_widgets:
+            widget.configure(foreground=light_text_color, background=dark_background_color)
+        for widget in band_label_widgets:
+            widget.configure(foreground=light_text_color, background=dark_background_color_2)
+        mode = "dark"
+    else:
+        root.configure(background=light_background_color)
+        for widget in standart_widgets:
+            widget.configure(foreground=dark_text_color, background=light_background_color)
+        for widget in band_label_widgets:
+            widget.configure(foreground=dark_text_color, background=light_background_color_2)
+        mode = "light"
+
 
 # GUI
 root = tk.Tk()
@@ -239,6 +287,7 @@ root.iconbitmap(resource_path("images/app_image.ico"))
 root.title("Resistor Calculator")
 root.geometry("1075x320")
 root.resizable(width=False, height=False)
+
 
 # Selections
 first_Band_Color_Selected_Value = tk.StringVar()
@@ -277,8 +326,11 @@ range_Name_Label_Frame.grid(row=0, column=7, columnspan=3, padx=5)
 range_Label = tk.Label(range_Name_Label_Frame, text="Incomplete Resistor", font=("", 12, "bold"), width=20)
 range_Label.grid(columnspan=3, sticky=W)
 
-reset_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwidth=4, cursor="hand2", command=clear)
-reset_button.grid(row=0, column=10, padx=5)
+clear_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwidth=4, cursor="hand2", command=clear)
+clear_button.grid(row=0, column=10, padx=5)
+
+theme_button = tk.Button(root, text="◐", relief="flat", borderwidth=2, font=("Century", 12, ""), compound="top", width=2, height=1, cursor="hand2", command=theme)
+theme_button.grid(row=0, column=12, sticky="ne")
 
 
 first_Band_Color_Label = create_radiobuttons("1st Band Color:", 1, first_Band_Color_Selected_Value, first_Band_Color_Selected_Group, bandColorsDictionary)
