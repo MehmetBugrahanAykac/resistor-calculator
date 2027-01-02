@@ -6,13 +6,19 @@ from tkinter import W
 
 
 # Theme Colors
-mode = "light"
-dark_text_color = "#000000"
-dark_background_color = "#0f0f0f"
-dark_background_color_2 = "#272727"
-light_text_color = "#ffffff"
-light_background_color = "#f0f0f0"
-light_background_color_2 = "#d8d8d8"
+color_mode = "light"
+color_theme_dictionary = {
+    "light" : {
+        "text" : "#000000",
+        "bg" : "#f0f0f0",
+        "bg2" : "#d8d8d8"
+    },
+    "dark" : {
+        "text" : "#ffffff",
+        "bg" : "#0f0f0f",
+        "bg2" : "#272727"
+    }
+}
 
 # Constant Values
 numberOfBandsList = [
@@ -197,9 +203,6 @@ def updateLayout(event):
     clear()
     root.focus()
 
-    answer_Label.config(text="Incomplete Resistor")
-    range_Label.config(text="Incomplete Resistor")
-
     # Show or hide each group (label + radiobuttons) according to the band table.
     for group_name, visible in layout_information_dictionary[bandNumberSelected].items():
         label, buttons = group_widgets[group_name]
@@ -212,7 +215,7 @@ def updateLayout(event):
 
 
 def create_radiobuttons(text, row, variable, group, colors, start_column=1):
-    label = tk.Label(text=text, width=25, anchor=W, background=light_background_color_2)
+    label = tk.Label(text=text, width=25, anchor=W, background=color_theme_dictionary["light"]["bg2"])
     label.grid(row=row, column=0, padx=5, pady=10)
     for column_index, (dict_key, dict_value) in enumerate(colors.items()):
         band_Color_Radiobuttons = tk.Radiobutton(
@@ -242,10 +245,10 @@ def create_radiobuttons(text, row, variable, group, colors, start_column=1):
 
 
     
-def theme():
-    global mode
+def toggle_color_mode():
+    global color_mode
 
-    standart_widgets = [
+    standard_widgets = [
                 number_Of_Bands_Label,
                 answer_Name_Label_Frame,
                 answer_Label,
@@ -265,20 +268,20 @@ def theme():
                 temperature_Coefficient_Band_Color_Label,
             ]
 
-    if mode == "light":
-        root.configure(background=dark_background_color)
-        for widget in standart_widgets:
-            widget.configure(foreground=light_text_color, background=dark_background_color)
+    if color_mode == "light": #Colors are for dark mode
+        root.configure(background=color_theme_dictionary["dark"]["bg"])
+        for widget in standard_widgets:
+            widget.configure(foreground=color_theme_dictionary["dark"]["text"], background=color_theme_dictionary["dark"]["bg"])
         for widget in band_label_widgets:
-            widget.configure(foreground=light_text_color, background=dark_background_color_2)
-        mode = "dark"
+            widget.configure(foreground=color_theme_dictionary["dark"]["text"], background=color_theme_dictionary["dark"]["bg2"])
+        color_mode = "dark"
     else:
-        root.configure(background=light_background_color)
-        for widget in standart_widgets:
-            widget.configure(foreground=dark_text_color, background=light_background_color)
+        root.configure(background=color_theme_dictionary["light"]["bg"])
+        for widget in standard_widgets:
+            widget.configure(foreground=color_theme_dictionary["light"]["text"], background=color_theme_dictionary["light"]["bg"])
         for widget in band_label_widgets:
-            widget.configure(foreground=dark_text_color, background=light_background_color_2)
-        mode = "light"
+            widget.configure(foreground=color_theme_dictionary["light"]["text"], background=color_theme_dictionary["light"]["bg2"])
+        color_mode = "light"
 
 
 # GUI
@@ -329,7 +332,7 @@ range_Label.grid(columnspan=3, sticky=W)
 clear_button = tk.Button(root, text="Clear", width=7, relief="raised", borderwidth=4, cursor="hand2", command=clear)
 clear_button.grid(row=0, column=10, padx=5)
 
-theme_button = tk.Button(root, text="◐", relief="flat", borderwidth=2, font=("Century", 12, ""), compound="top", width=2, height=1, cursor="hand2", command=theme)
+theme_button = tk.Button(root, text="◐", relief="flat", borderwidth=2, font=("Century", 12, ""), compound="top", width=2, height=1, cursor="hand2", command=toggle_color_mode)
 theme_button.grid(row=0, column=12, sticky="ne")
 
 
